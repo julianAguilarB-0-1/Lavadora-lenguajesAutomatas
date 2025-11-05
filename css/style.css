@@ -1,0 +1,188 @@
+/* ===== Estilo general ===== */
+body {
+  font-family: Arial, sans-serif;
+  background: radial-gradient(circle at center, #79c9ff, #005577);
+  color: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  height: auto; /* permite crecer */
+  min-height: 100vh;
+  margin: 0;
+  overflow-y: scroll; /* scroll general de la página */
+  padding-bottom: 40px;
+}
+
+/* ===== Título ===== */
+h1 {
+  margin: 20px 0 10px;
+}
+
+/* ===== Lavadora ===== */
+#lavadora-container {
+  width: 220px;
+  height: 220px;
+  background: #333;
+  border-radius: 30px;
+  border: 6px solid red;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 0 25px rgba(0,0,0,0.4);
+  transition: border-color 0.5s, transform 0.4s ease;
+  margin-bottom: 20px;
+}
+
+/* Parte interna (tambor) */
+#cuerpo-lavadora {
+  width: 180px;
+  height: 180px;
+  background: radial-gradient(circle at center, #555, #111);
+  border-radius: 50%;
+  border: 4px solid #888;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.4s ease;
+}
+
+/* Agua dentro del tambor */
+#agua {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 0%;
+  background: rgba(173,216,230,0.6);
+  border-radius: 0 0 50% 50%;
+  transition: height 1s ease, background 1s ease;
+}
+
+/* ===== Animaciones ===== */
+
+/* Llenado (el agua sube) */
+#lavadora-container.llenar #agua {
+  animation: llenarAgua 3s forwards;
+}
+@keyframes llenarAgua {
+  from { height: 0%; }
+  to { height: 90%; }
+}
+
+/* Lavar: vibración + burbujas */
+#lavadora-container.lavar #cuerpo-lavadora {
+  animation: vibrar 0.3s infinite alternate;
+}
+#lavadora-container.lavar #agua {
+  background: rgba(0, 150, 255, 0.7);
+  animation: burbujas 1.5s infinite alternate;
+}
+@keyframes vibrar {
+  0% { transform: translate(0px, 0px); }
+  25% { transform: translate(2px, -2px); }
+  50% { transform: translate(-2px, 2px); }
+  75% { transform: translate(2px, 1px); }
+  100% { transform: translate(-2px, -1px); }
+}
+@keyframes burbujas {
+  0% { filter: brightness(1); }
+  100% { filter: brightness(1.5); }
+}
+
+/* Enjuagar: agua más clara + vibración leve */
+#lavadora-container.enjuagar #cuerpo-lavadora {
+  animation: vibrarSuave 0.35s infinite alternate;
+}
+#lavadora-container.enjuagar #agua {
+  background: rgba(100, 200, 255, 0.6);
+  animation: ondas 2s infinite ease-in-out;
+}
+@keyframes vibrarSuave {
+  0% { transform: translate(0px, 0px); }
+  100% { transform: translate(1px, -1px); }
+}
+@keyframes ondas {
+  0% { filter: brightness(1); }
+  100% { filter: brightness(1.3); }
+}
+
+/* Centrifugar: giro rápido del tambor */
+#lavadora-container.centrifugar #cuerpo-lavadora {
+  animation: rotarTambor 1s linear infinite;
+}
+@keyframes rotarTambor {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Apagar (detiene todo) */
+#lavadora-container.apagar #cuerpo-lavadora,
+#lavadora-container.apagada #cuerpo-lavadora {
+  animation: none;
+  transform: none;
+}
+
+/* ===== Controles ===== */
+#controles {
+  margin-top: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+}
+
+button {
+  background: white;
+  color: #3D07B5;
+  font-weight: bold;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 15px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+button:hover {
+  background: #FF3333;
+  color: white;
+}
+
+/* ===== Estado y historial ===== */
+#estadoActual, #palabraConstruida {
+  margin-top: 10px;
+  font-size: 1.1em;
+}
+
+#historial {
+  width: 90%;
+  max-width: 400px;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 10px;
+  padding: 10px;
+  margin-top: 15px;
+  text-align: center;
+}
+
+#historial ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* Los elementos no afectarán el tamaño del layout */
+#historial li {
+  margin: 2px 0;
+  white-space: nowrap;
+}
+
+/* ===== Fondo con burbujas ===== */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: url("https://cdn.pixabay.com/photo/2017/07/08/16/34/soap-bubbles-2482365_1280.jpg");
+  background-size: cover;
+  background-position: center;
+  opacity: 0.2;
+  z-index: -1;
+}

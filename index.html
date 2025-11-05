@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Simulación Lavadora Automática</title>
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+
+  <h1>Lavadora Automática</h1>
+
+  <!-- Contenedor de la lavadora -->
+  <div id="lavadora-container">
+    <div id="cuerpo-lavadora">
+      <div id="agua"></div>
+    </div>
+  </div>
+
+  <!-- Controles (botones generados por JS) -->
+  <div id="controles"></div>
+
+  <div style="margin-top:10px;">
+    <button id="validarPalabra">✅ Validar palabra</button>
+    <button id="borrarHistorial">🗑️ Borrar historial</button>
+  </div>
+
+  <p id="estadoActual">Estado: <strong>Apagada</strong></p>
+  <p id="palabraConstruida">Palabra actual: <em>(vacía)</em></p>
+
+  <div id="historial">
+    <h3>Historial de acciones</h3>
+    <ul id="listaHistorial"></ul>
+  </div>
+
+
+  <script src="./js/script.js"></script>
+</body>
+</html>
